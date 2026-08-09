@@ -1,6 +1,6 @@
 # autobahn
 
-> *autobahn* — the car's own road, and eventually its own driver.
+> *autobahn* — a quarter mile at a time. The autopilot manages eleven miles an hour.
 
 A 3D driving game in Go. Part one is you, a car, and a procedurally generated British city with traffic, lights, signs, road rules and police. Part two hands the same car to an autopilot that sees the world **only through a camera**, as colour-coded detection boxes it has to read back out of the pixels.
 
