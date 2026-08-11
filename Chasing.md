@@ -1,7 +1,9 @@
 # Chasing
 
-You can be the one doing the chasing. On your own, that needs no network at
-all — the other driver is the AI:
+You can be the one doing the chasing. Set it up from the title screen's
+multiplayer lobby, or with the flags below.
+
+On your own it needs no network at all — the other driver is the AI:
 
 ```sh
 go run -tags x11 ./cmd/autobahn -chase

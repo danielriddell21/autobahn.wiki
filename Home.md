@@ -15,9 +15,9 @@ Both drivers are scored by the same judge, so the comparison is honest.
 | Page | Description |
 |---|---|
 | [Controls](Controls) | Keyboard bindings |
-| [Driving](Driving) | The city, the rules, the traffic and the police |
+| [Driving](Driving) | The endless city, the rules, the traffic and the police |
 | [The autopilot](The-autopilot) | What it sees, what it knows, and how it drives |
-| [Chasing](Chasing) | Pursuit mode, solo and over the network |
+| [Chasing](Chasing) | Pursuit mode, solo and over the network via the lobby |
 | [Sound](Sound) | Everything synthesised at startup |
 | [Built on crucible](Built-on-crucible) | Which shared packages it uses, and what it needed |
 | [Demos](Demos) | How the media above is generated |

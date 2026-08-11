@@ -10,7 +10,6 @@ internal/sim        vehicle dynamics, traffic, styles, police, signals, the judg
 internal/vision     detection classes, camera model, the pixel scanner  (pure)
 internal/annotate   lays out and rasterises the boxes  (renderer-free)
 internal/autopilot  the camera-driven driver  (imports vision, nothing else)
-internal/netplay    the wire protocol for a two-player chase
 internal/audio      synthesised engine, siren, tyres and impacts
 internal/game       rendering, HUD, input, and the driving modes
 ```

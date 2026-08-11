@@ -4,9 +4,9 @@
   the outline is no longer connected. The autopilot takes the nearest fragment,
   which is the safe reading. It is genuine occlusion and behaves like it.
 - Traffic is recycled outside a radius of the player rather than simulated
-  city-wide, so the far side of the map is empty until you drive there.
-- Roads are axis-aligned. No roundabouts, which for a British city is a notable
-  omission and the most obvious thing to build next.
+  city-wide, so the streets you are not on are empty until you reach them.
+- Roads are axis-aligned, laid on a grid lattice. Junctions are square or
+  roundabouts; there are no diagonals, dual carriageways or motorway slip roads.
 - Pedestrians exist only as the crossings they would use.
 - **Roundabouts cost the autopilot a good deal of its margin.** It was clean on
   fourteen cities in sixteen before they existed and on twelve after, which is
@@ -24,5 +24,5 @@
 - Police units route greedily toward the car rather than planning a route, so
   they can commit to a turn that a shortest-path search would not. On a grid it
   rarely shows.
-- There is no roadblock, spike strip or stinger. Getting caught means being
-  boxed in until you stop.
+- There is no spike strip or stinger. Units will box you in with a roadblock,
+  but the only way a pursuit ends against you is being brought to a stop.

@@ -3,6 +3,20 @@
 The city is a seeded grid with varied block spans, arterials every third line,
 and buildings that grow taller toward the middle. Reroll it with `-seed`.
 
+## The city has no edge
+
+It is built outward as you drive into it, a junction at a time, through
+*reached → settled → wired*, and nothing is revised once built.
+
+Every decision about a place is a function of **where that place is** rather
+than of a running random stream — so the town behind you is still the town you
+left, and there is always more road ahead. That is also what lets two machines
+in a [chase](Chasing) agree on the streets without sending any of them: both
+ends derive the same city from the same seed and coordinates.
+
+The street plan itself comes from crucible's seeded grid lattice — see
+[Built on crucible](Built-on-crucible).
+
 The car is a bicycle model with slip angles, so it has weight transfer, it
 understeers when you ask too much of the front, and the handbrake kills rear
 grip and rotates it. Traffic runs the Intelligent Driver Model along the lane
