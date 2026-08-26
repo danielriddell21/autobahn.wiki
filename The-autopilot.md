@@ -95,18 +95,27 @@ just eval                          # 12 cities, 90 simulated seconds each
 just eval -seeds 40 -workers 8
 ```
 
-```
-seed  distance  avg mph  det/frame  no lane  points  faults
-1     359 m     9        11.3       0%       0       0
-2     376 m     9        8.7        18%      50      3
-...
-12 cities, 83% clean (10 of 12)
-mean 359 m at 9 mph, 13.3 penalty points, 0.58 faults
-lane lost on 4.1% of frames
+CI runs a wider, shorter sweep and fails the build if the mean penalty climbs:
+
+```sh
+go run ./tools/eval -seeds 16 -seconds 60 -max-points 40
 ```
 
-Twelve cities take about five seconds, and CI fails the build if the mean
-penalty climbs.
+```
+seed  distance  avg mph  det/frame  no lane  points  faults
+1     194 m     7        16.4       0%       0       0
+2     141 m     5        4.7        69%      40      2
+...
+16 cities, 44% clean (7 of 16)
+mean 292 m at 11 mph, 26.2 penalty points, 1.19 faults
+lane lost on 11.4% of frames
+  OFF ROAD         12
+  COLLISION        4
+  RAN RED LIGHT    3
+```
+
+A sweep this size takes a few seconds. Run it yourself rather than trusting the
+figures above — they move as the world gets harder.
 
 Nothing is short-circuited to achieve that. The annotator projects the world
 into boxes, the boxes are rasterised into an image, and the scanner reads that
@@ -117,9 +126,10 @@ exactly the detections a rendered frame would. `Layout` is shared by both paths,
 so the two cannot drift apart.
 
 That harness immediately corrected the record. Running a handful of seeds by
-hand had suggested the autopilot was faultless; across twelve it is clean on
-ten. It also pinned the dominant failure — losing sight of the lane — and one
-fix for it, described under known limitations below.
+hand had suggested the autopilot was faultless; across sixteen it is clean on
+seven. It also pinned the dominant failure — losing sight of the lane, which
+accounts for most of the off-road faults — and one fix for it, described under
+known limitations below.
 
 ### Seeing a single run
 

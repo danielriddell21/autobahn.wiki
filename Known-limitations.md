@@ -9,10 +9,11 @@
   roundabouts; there are no diagonals, dual carriageways or motorway slip roads.
 - Pedestrians exist only as the crossings they would use.
 - **Roundabouts cost the autopilot a good deal of its margin.** It was clean on
-  fourteen cities in sixteen before they existed and on twelve after, which is
-  the honest price of a much harder world. `just eval` shows the current figure
-  rather than a flattering one.
-- **The autopilot is clean on about three cities in four, not all of them.**
+  fourteen cities in sixteen before they existed and on twelve just after, and
+  the figure has fallen further as the world has grown harder still. That is the
+  honest price. `just eval` shows where it stands today rather than a flattering
+  number.
+- **The autopilot is clean on seven cities in sixteen, not all of them.**
   The remaining failures start the same way: it loses sight of the lane, and
   being off the road makes that worse rather than better. One cause is fixed —
   the route used to keep pointing at a lane the car had already left, so the
