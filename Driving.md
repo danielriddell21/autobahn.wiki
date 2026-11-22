@@ -1,7 +1,9 @@
 # Driving
 
 The city is a seeded grid with varied block spans, arterials every third line,
-and buildings that grow taller toward the middle. Reroll it with `-seed`.
+and buildings that grow taller toward the middle. Reroll it with `-seed`. It is
+one of four places to drive; the other three bend and climb, and are on
+[Maps and seasons](Maps-and-seasons).
 
 ## The city has no edge
 
@@ -25,12 +27,14 @@ graph: it queues, follows, indicates, gives way, and stops at red lights.
 It is British, so:
 
 - traffic keeps **left**, and it is the **right** turn that crosses oncoming traffic
-- limits are posted in **mph** — 20 on residential streets, 30 built-up, 40 on the main roads
+- limits are posted in **mph** — 20 on residential streets, 30 built-up, 40 on the main roads, and 50 on the roadtown's dual carriageways
 - signals run **red → red and amber → green → amber**, and red-and-amber is *not* permission to go
 - **roundabouts**, circulating clockwise, giving way to the right on entry
 - **give way** is the common priority marking, with stop signs the rarer case
 - centre lines are **white**; the yellow paint is double yellows against the kerb
 - zebra crossings, pavements and kerbs, because you will end up on one
+- parked cars in marked bays on the pavement, which are solid
+- roads that are dug up and signed for diversions: see [Weather and roadworks](Weather-and-roadworks)
 
 ### Roundabouts
 
@@ -47,22 +51,26 @@ five metres makes the polygon read as a circle.
 
 ### What is on the road
 
-Traffic is not one car repainted. Six shapes share the streets, each with its
-own dimensions and its own way of driving:
+Traffic is not one car repainted. Each shape has its own dimensions and its own
+way of driving, and each map has its own mix. The city's is:
 
 | | |
 |---|---|
-| hatchback | 34% of traffic, and the reference |
-| saloon | 24%, longer and heavier |
-| estate | 14%, longer still, with the cabin carried right back |
+| hatchback | 31% of traffic, and the reference |
+| saloon | 22%, longer and heavier |
+| estate | 13%, longer still, with the cabin carried right back |
 | van | 14%, tall and boxy, slow to get going and slower to stop |
 | taxi | 8%, upright, and always in black |
 | hot hatch | 6%, short, light, and quick |
+| bus | 3%, a red double-decker |
+| lorry | 3%, a rigid box lorry |
 
 A van needs a third more room to pull up than a hot hatch and corners like it
-too, so which shape is in front of you actually matters. Police drive a marked
-estate. The car you are given is a hot hatch, on the grounds that it is the one
-being chased.
+too, so which shape is in front of you actually matters. The other maps add
+convertibles, campers, 4x4s, tractors, minibuses and gritters among others.
+Police drive a marked estate. The car you are given is a hot hatch, on the
+grounds that it is the one being chased; the [garage](Packs-and-garage) has
+more.
 
 ### Driving styles
 
@@ -79,8 +87,15 @@ you is made of individuals:
 
 Speed, headway, standstill gap, acceleration and braking rates, how much room
 they want before pulling out of a junction, how hard they slow for a corner, and
-whether they run an amber all come from the style. Each car then jitters its own
-numbers slightly, so two aggressive drivers are not identical.
+whether they run an amber all come from the style. So do the human traits: how
+readily a driver overtakes and how long they wait behind a slower car first,
+whether they pass on the other side of the road or undertake, how well they keep
+left, how long they take to react, how closely they watch the road, how
+courteous they are to a car waiting to pull out, and how quickly they lose their
+temper, close up and lean on the horn. On a road with more than one lane each
+way a driver picks a lane, signals, and changes only into a gap they are happy
+with. Each car then jitters its own numbers slightly, so two aggressive drivers
+are not identical.
 
 The player is not styled — a human drives however they like — and the autopilot
 has its own controller.
@@ -109,7 +124,8 @@ pursuit has to be under way already, in which case they are watching by
 definition. Speeding down an empty side street is between you and your
 conscience.
 
-Heat becomes a **wanted level** from one to four. Units within range switch on
+Heat becomes a **wanted level** from one to five, and the higher it is the more
+units are committed to the chase. Units within range switch on
 the blues, and from then on they route through the junction graph toward you
 rather than wandering their patrol — greedily, picking whichever exit ends up
 nearest, which is enough on a grid. On a call they are quicker, they close up,
@@ -122,10 +138,17 @@ neatly in lane. The units furthest from you are pulled for it, so the block is
 never built out of the cars currently on your tail, and it is lifted and set
 again further on once you are past it.
 
+A pursuit pays **bounty** while it lasts: nine points a second for each wanted
+level while a unit has you in sight, more for ramming a unit and for running a
+roadblock, and you keep it only by getting clear. Bounty opens
+[packs](Packs-and-garage); it is not money, and it only counts for a pursuit you
+drove all of.
+
 Getting out of it, in the order the game will let you:
 
-- **Evade.** Stay more than 190 m from every unit for seven and a half seconds
-  and you shed a level. The HUD says `EVADING` and counts down.
+- **Evade.** Get out of sight of every unit — further than 170 m, or behind
+  something — and stay there for seven seconds plus two and a half for each
+  wanted level, and you are lost. The HUD says `EVADING` and counts down.
 - **Cool off.** Stop offending and the heat fades on its own, so one mistake
   does not follow you across the city.
 - **Pull over.** Stop with a unit alongside and you are `PULLED OVER`: the

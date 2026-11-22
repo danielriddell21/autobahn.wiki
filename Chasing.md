@@ -1,7 +1,8 @@
 # Chasing
 
 You can be the one doing the chasing. Set it up from the title screen's
-multiplayer lobby, or with the flags below.
+multiplayer lobby, or with the flags below. Two people can also be on the same
+side: see [Co-op](Co-op).
 
 On your own it needs no network at all — the other driver is the AI:
 
@@ -15,6 +16,14 @@ the same judge — now with someone actively trying to stop it. Two minutes and
 it has got away; catch it stopped and you have it.
 
 ### Two players, over the network
+
+On the title screen the **Host** row picks what a hosted game is, with left and
+right: *Chase*, *Co-op: two cars* or *Co-op: one car*. `-play chase|coop|coop-car`
+does the same from the command line, and `Join a chase` asks for the host's
+address. The joining player builds the world the host built, whatever their own
+settings say, and takes the host's clock, time of day and weather from it.
+In a network game `Esc` leaves the game rather than pausing it, because a host
+that stops simulating would strand the other player.
 
 For two people, one machine hosts and owns the simulation; the other joins and
 drives a marked police unit.

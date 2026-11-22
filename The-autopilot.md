@@ -25,9 +25,16 @@ actual image being scanned. What you see is what it gets.
 | 🟦 lane | 🟢 lane (alt) | 🔵 limit 20 | 🩵 limit 30 |
 | 🟣 limit 40 | 🟩 stop line | | |
 
-Every class colour is a fully saturated combination of 0, 128 and 255. Nothing
-in the world's palette uses one, so an exact pixel match cannot produce a false
-positive — a fact the tests check.
+Later versions added more classes, in plain text here: **limit 50** (the
+roadtown's fast roads), **lane alongside** and **oncoming lane** (the middle of a
+neighbouring lane, for changing lane and overtaking), **cone**, **barrier**,
+**road closed** and **diversion** (roadworks), and **ambulance** (only while its
+blue lights are on).
+
+Every class colour has a channel at full, 255, and the lighting shader holds
+every channel of the scene just short of it, so nothing in the world — light,
+fog, weather, season — can land on one. An exact pixel match cannot produce a
+false positive, a fact the tests check.
 
 Consecutive lane markers **alternate** between two colours. Once they are far
 enough away to be a few pixels across their boxes touch, and two runs of one
@@ -61,6 +68,16 @@ just boundary
 # OK: autopilot sees only vision and mathx
 ```
 
+### What it can see, and what it cannot
+
+The camera is not only the bonnet one. Three **mirror cameras** look out of the
+back window and sideways from each door, covering the blind spot a real mirror
+leaves, and the panel shows the boxes each of them produced in a small strip.
+They are read the same way: boxes recovered from pixels. The autopilot is told
+nothing of the weather or the season either. In fog it notices that the far lane
+markers are no longer there and caps its speed to what it can see and stop
+within; see [Weather and roadworks](Weather-and-roadworks).
+
 ### How it drives
 
 Pure pursuit on the lane markers for steering; a target-speed governor feeding
@@ -81,6 +98,40 @@ fix for a failure that actually happened during testing:
 
 Amber means stop unless stopping would be unsafe, which is the rule as written.
 
+#### Lanes and overtaking
+
+Where a road has more than one lane each way it indicates, checks the lane
+alongside and the mirrors, and moves over; on a single carriageway it can pull
+out to pass a slower car, depending on its mode. The lane markers it steers by
+are its own lane, so a lane change is the same steering with a sideways shift,
+taken back once the markers jump across. The HUD shows `CHANGING LANE` and
+`OVERTAKING`.
+
+#### Driving modes
+
+`M` cycles the mode while driving, `-mode` sets it, and the settings screen has a
+row for it. A mode changes how fast it aims for, how closely it follows, how hard
+it takes a bend and how keen it is to pass:
+
+| Mode | Drives like |
+|---|---|
+| normal | the reference |
+| cautious | aims 15% slower, leaves big gaps, rarely overtakes |
+| brisk | aims 15% faster, closes up, passes readily, may pass on a single carriageway |
+| aggressive | aims 30% faster, tailgates, undertakes, and treats a stop sign as a give way when it is clear |
+| getaway | ignores the posted limit and brakes late, aiming far faster than normal — it still stops for signals, signs and the car in front |
+
+#### Roadworks and ambulances
+
+It reads a **diversion** sign beside its road and keeps to four-fifths of its
+speed for the next 150 m, stops short of a **road closed** sign it is steering
+at, and gets round **cones** and **barriers** by changing lane. An ambulance with
+its blue lights on is its own class: the mirrors see it coming up, and the
+autopilot signals left, moves into the kerbside lane if there is room and eases
+to about sixty per cent of the limit until it has gone by. That only ever takes
+speed away — it never runs a signal to make room, and never overtakes an
+ambulance in front.
+
 ![Stopping at a red light](https://raw.githubusercontent.com/danielriddell21/autobahn/trunk/docs/media/junction.gif)
 
 *Slowing for a red it detected, and holding at the line.*
@@ -95,27 +146,15 @@ just eval                          # 12 cities, 90 simulated seconds each
 just eval -seeds 40 -workers 8
 ```
 
-CI runs a wider, shorter sweep and fails the build if the mean penalty climbs:
+`just gate` is the same sweep with a pass mark, on every map, and `just ci` runs
+it, so a change that makes the autopilot worse anywhere fails the build. The
+gate lines are listed on [Architecture](Architecture). `-map` takes a map name,
+`all`, or `custom:edge`, the hardest [custom map](Custom-maps) the ranges allow.
 
-```sh
-go run ./tools/eval -seeds 16 -seconds 60 -max-points 40
-```
-
-```
-seed  distance  avg mph  det/frame  no lane  points  faults
-1     194 m     7        16.4       0%       0       0
-2     141 m     5        4.7        69%      40      2
-...
-16 cities, 44% clean (7 of 16)
-mean 292 m at 11 mph, 26.2 penalty points, 1.19 faults
-lane lost on 11.4% of frames
-  OFF ROAD         12
-  COLLISION        4
-  RAN RED LIGHT    3
-```
-
-A sweep this size takes a few seconds. Run it yourself rather than trusting the
-figures above — they move as the world gets harder.
+The output reports distance, average speed, detections per frame, how often the
+lane was lost, the penalty points and each kind of fault. Run it yourself rather
+than trusting any figure quoted anywhere: they move as the world gets harder,
+and its numbers are noisy, so judge a change over at least twenty seeds.
 
 Nothing is short-circuited to achieve that. The annotator projects the world
 into boxes, the boxes are rasterised into an image, and the scanner reads that
@@ -125,11 +164,10 @@ looks at the scene behind the boxes**, so rasterising the boxes alone produces
 exactly the detections a rendered frame would. `Layout` is shared by both paths,
 so the two cannot drift apart.
 
-That harness immediately corrected the record. Running a handful of seeds by
-hand had suggested the autopilot was faultless; across sixteen it is clean on
-seven. It also pinned the dominant failure — losing sight of the lane, which
-accounts for most of the off-road faults — and one fix for it, described under
-known limitations below.
+That harness corrected the record early on: running a handful of seeds by hand
+had suggested the autopilot was faultless, and across sixteen it was not. The
+dominant failure it pinned down was losing sight of the lane, which accounts for
+most of the off-road faults.
 
 ### Seeing a single run
 

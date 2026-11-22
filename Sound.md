@@ -9,9 +9,17 @@ geometry is generated in code. There are no audio files.
 | siren | the British two-tone, alternating on about a half second |
 | tyres | filtered noise, while the rear axle is actually sliding |
 | impact | a thud scaled and pitched by how hard the collision was |
+| horn | another driver leaning on theirs, from the distance and bearing they are at |
+| rain | a loop whose volume follows how much is falling |
+| thunder | after each lightning flash, by the delay the flash gives it |
+| crowd | the murmur of a [night event](Night-events), louder the nearer you are |
+| fireworks | a bang for each launch at a fair |
 
-The siren is panned by the bearing to the nearest unit on a call, so it arrives
-from the side the car is really on and swings across as a unit overtakes.
+The siren is panned by the bearing to the nearest unit on a call — a police unit
+in pursuit, or an ambulance with its blue lights on — so it arrives from the side
+the car is really on and swings across as it overtakes. The weather and the
+night events are second and third kits beside the first, opened after it because
+the audio device belongs to that one.
 `-mute` silences everything, and a machine with no audio device gets a kit that
 simply stays quiet rather than an error.
 

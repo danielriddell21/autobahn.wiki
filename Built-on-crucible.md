@@ -15,11 +15,12 @@ could share the family's menus:
 | `keymap` | The controls panel, wrapped to the available width. |
 | `paint` | Colour dimming for façades, roofs and brake lights. |
 | `synth` | Every sound in the game: engine, siren, tyres and impacts, synthesised at startup with no audio files, and `synth.WAV` to hand them to raylib. |
+| `geom` | The angle handling `mathx` builds on (`WrapPi`, `AngleDiff`, `MoveToward`, `Approach`) and rectangles; the `float32` XZ vector stays this game's own. |
 | `hub` | Not used. It coordinates leader and child *windows* on one machine; this game needs two machines, which is `netplay`'s job. |
-| `netplay` | The two-player chase. Was this game's own `internal/netplay`; it moved into crucible, generic over the snapshot and input types, and this game supplies both. |
+| `netplay` | The two-player chase, and co-op in two cars or one. Was this game's own `internal/netplay`; it moved into crucible, generic over the snapshot and input types, and this game supplies both. |
 | `spatial` | Radius queries against an endless world — the open-plane grid, whose cells materialise only where the city has been built. |
 | `menu` | The title, pause, settings and lobby screens, driven by the display-free menu model and drawn by this game's own renderer. |
-| `store` | Settings persistence. Flags given explicitly on the command line outrank the stored values. |
+| `store` | Settings, the career (bounty, earnings, cars, paints, achievements, challenge bests) and saved custom maps. Flags given explicitly on the command line outrank the stored values. |
 | `worldgen` | The street plan, from its seeded grid lattice — every decision about a place is a function of where that place is, which is what lets the city grow without end. |
 | `record` | `-record drive.gif` in the game, and every file `demogen` writes. Its `Add(image.Image)` is renderer-agnostic, so it works behind raylib unchanged. |
 | `demo` | `tools/demogen`. `Clip` drives and captures each run, `Montage` tiles the contact sheets, `Ramp` builds the GIF palette. |

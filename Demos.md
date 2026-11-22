@@ -23,6 +23,8 @@ That is what crucible's `demo.Clip` Ready gate is for.
 | `police.gif` | a pursuit, opening when units are actually chasing |
 | `city.png` | four seeds from above |
 | `cameras.png` | the three viewpoints on one scene |
+| `maps.png` | every map from the driver's seat, each in its season |
+| `garage.png` | every car the garage offers, each in its own paint |
 
 ![Four generated cities](https://raw.githubusercontent.com/danielriddell21/autobahn/trunk/docs/media/city.png)
 
