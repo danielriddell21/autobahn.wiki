@@ -53,6 +53,12 @@ streak bonus, and points cost 10 each. No pursuit is tolerated. Hospitals,
 stations and fire sites are found on the plan, one to a super-cell of streets,
 and have a sign at the kerb.
 
+Two blue-light ambulances also go about ordinary drives, whether or not you own
+the pack: in single-player and autopilot drives and on custom maps, but not in
+challenges or networked games. Traffic and the player pull over for one with its
+lights on, and blocking one for more than three seconds is a fault. The autopilot
+moves kerbside and eases off when it sees one closing in behind.
+
 ## Racing legends
 
 A race runs on the streets as they are, with traffic still on the road, through

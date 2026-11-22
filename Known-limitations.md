@@ -7,10 +7,6 @@
   routes an agent through a list of checkpoints.
 - **Emergency stations and fire sites are placeholders.** They have a sign at the
   kerb, but no real incident at them.
-- **Ambulances in ordinary traffic are not switched on by the game itself.** The
-  simulation can put them on the road (`Config.Ambulances`, and `-ambulances` on
-  `tools/eval`, which the gate drives), but the game's own options never set a
-  count.
 - **Jobs are not synced in co-op**, and `J` is ignored there.
 - **The challenge goal "escape at three stars" is not done.** It needs the
   wanted-level model; today's goals are the sprint and the no-fault run.
