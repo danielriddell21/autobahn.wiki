@@ -4,7 +4,7 @@
 
 A 3D driving game in Go. Part one is you, a car, and procedurally generated British places — a city, a seatown, a village and a roadtown, each in its own season — with traffic, lights, signs, road rules, weather, roadworks and police. Part two hands the same car to an autopilot that sees the world **only through a camera**, as colour-coded detection boxes it has to read back out of the pixels.
 
-Both drivers are scored by the same judge, so the comparison is honest. As of v1.4 there are also jobs to take for pay, packs to unlock, a garage and shop, achievements, challenges against the autopilot's own score, custom maps, and co-op.
+Both drivers are scored by the same judge, so the comparison is honest. As of v1.8 there are also jobs to take for pay, packs to unlock, a garage and shop, achievements, challenges against the autopilot's own score, custom maps, and co-op.
 
 ![The autopilot driving the city](https://raw.githubusercontent.com/danielriddell21/autobahn/trunk/docs/media/drive.gif)
 

@@ -1,6 +1,6 @@
 # Known limitations
 
-## Loose ends from v1.4
+## Loose ends from v1.8
 
 - **Racing rivals are computed finish times, not real cars.** You are placed by
   where your time falls among theirs. Real rivals need a simulation API that
