@@ -14,7 +14,7 @@ sea, and nothing stops anywhere else.
 | `village` | spring | stone cottages on long lanes, with hedged fields between them | village green |
 | `roadtown` | winter | dual carriageways at fifty, under snow, with less grip in a bend | motorway madness |
 
-Choose one on the title screen (the Map row) or with `-map`. A map from a pack
+Choose one under Play, Free drive (the map cards) or with `-map`. A map from a pack
 you do not hold is not offered; see [Packs and garage](Packs-and-garage).
 
 ## One generator, four presets

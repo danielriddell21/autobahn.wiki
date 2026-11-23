@@ -15,6 +15,7 @@ Both drivers are scored by the same judge, so the comparison is honest. As of v1
 | Page | Description |
 |---|---|
 | [Controls](Controls) | Keyboard bindings and command-line flags |
+| [Menus](Menus) | The title page, Play, Garage, Career, Settings and the drive behind them |
 | [Driving](Driving) | The endless city, the rules, the traffic and the police |
 | [Maps and seasons](Maps-and-seasons) | The four maps, their seasons, hills, curved roads and parked cars |
 | [Weather and roadworks](Weather-and-roadworks) | Rain, fog and storms, and streets that are dug up |

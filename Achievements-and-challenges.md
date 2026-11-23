@@ -2,8 +2,9 @@
 
 ## Achievements
 
-The Achievements row on the title screen lists what you have done at the wheel,
-in three groups. Nothing pays; an achievement may unlock a secret paint, and
+The Career page (title screen, Career) lists what you have done at the wheel as a
+grid of tiles under an "Achievements n of N" heading, each tile saying how it is
+earned and ticked once it is. Nothing pays; an achievement may unlock a secret paint, and
 that is all. Only a drive you took the whole way counts, as with bounty: one the
 autopilot had a hand in, a chase, co-op, a [custom map](Custom-maps) or a
 challenge earns nothing and is not counted.

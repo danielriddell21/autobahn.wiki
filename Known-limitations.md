@@ -49,3 +49,7 @@
   shows.
 - There is no spike strip or stinger. Units will box you in with a roadblock, but
   the only way a pursuit ends against you is being brought to a stop.
+
+## The menus
+
+- The menus are keyboard only, and are laid out for a window of at least 1280 by 720.

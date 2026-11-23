@@ -109,8 +109,8 @@ taken back once the markers jump across. The HUD shows `CHANGING LANE` and
 
 #### Driving modes
 
-`M` cycles the mode while driving, `-mode` sets it, and the settings screen has a
-row for it. A mode changes how fast it aims for, how closely it follows, how hard
+`M` cycles the mode while driving, `-mode` sets it, and Play, Free drive has a
+style row for it when the autopilot drives. A mode changes how fast it aims for, how closely it follows, how hard
 it takes a bend and how keen it is to pass:
 
 | Mode | Drives like |

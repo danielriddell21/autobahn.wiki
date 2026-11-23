@@ -33,12 +33,13 @@ locked.
 
 The prices are set for a driver who keeps getting away, reaching the first packs
 after roughly a quarter of an hour, three quarters, and an hour and a half. The
-Packs screen on the title shows how far along you are toward each.
+Career page shows how far along you are toward each.
 
 ## Cars and paints
 
-The garage (title screen or pause menu) has a Car row and a Paint row. You start
-in the hot hatch in rosso. The `-car` and `-paint` flags take the same names,
+The garage (title screen or pause menu) shows the car on a turntable with its
+speed, acceleration, grip and weight, a grid of paints, and every car in a line
+along the bottom. You start in the hot hatch in rosso. The `-car` and `-paint` flags take the same names,
 spaces dropped. A car is drivable once its pack is held **and** it is owned.
 
 Car prices, in earnings. The hot hatch is free.
@@ -65,6 +66,7 @@ sale: it is won with an achievement (see
 
 ## The shop
 
-The title screen has a Shop row after Packs, listing what you can buy now: cars
-whose pack is held and paints that are not secret. A locked pack's cars never
+The shop is part of the garage: a car or paint you do not own shows a Buy button
+with its price, and a filter along the bottom narrows the line to what is for
+sale. It offers cars whose pack is held and paints that are not secret. A locked pack's cars never
 appear.

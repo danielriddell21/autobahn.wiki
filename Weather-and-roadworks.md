@@ -21,7 +21,7 @@ forty-five seconds, so nothing jumps. How likely each kind is depends on the
 season: summer has the storms and autumn the fog. In winter what falls is
 sleet, and a storm has no lightning.
 
-The stored setting drifts by default, and the settings screen has a Weather row;
+The stored setting drifts by default, and Play, Free drive has a Weather row;
 `-weather` overrides it for one run.
 
 **It changes what the autopilot sees, not what it is told.** Past the weather's

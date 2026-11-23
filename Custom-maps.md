@@ -2,8 +2,8 @@
 
 A custom map is one of the four presets with some of its numbers moved. Nothing
 about it is a generator of its own: it is the same city asked for different
-things, so it grows without end and holds to the same rules. Open it from the
-Custom map row on the title screen, or drive one straight from a share code:
+things, so it grows without end and holds to the same rules. Open it from Play, Free drive,
+by choosing the Custom map card and then Edit the custom map, or drive one straight from a share code:
 
 ```sh
 go run -tags x11 ./cmd/autobahn -custom AB1-...

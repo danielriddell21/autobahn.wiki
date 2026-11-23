@@ -9,7 +9,7 @@ go run -tags x11 ./cmd/autobahn -join hostname:7777
 ```
 
 `-play` says what a hosted game is: `chase` (the default), `coop` or `coop-car`.
-From the title screen the **Host** row cycles through *Chase*, *Co-op: two cars*
+Under Play, Multiplayer, **Host a game** cycles through *Chase*, *Co-op: two cars*
 and *Co-op: one car* with left and right, and the lobby takes it from there. The
 joining player builds whatever the host built, whatever their own settings say.
 

@@ -17,11 +17,11 @@
 | `N` | drop back onto the nearest lane |
 | `R` | return to the start |
 | `F5` | retry the current [challenge](Achievements-and-challenges) |
-| `Esc` | pause menu (in a [network game](Chasing) it leaves the game instead) |
+| `Esc` | pause menu (in a [network game](Chasing) it asks before leaving the game, which keeps running behind the question) |
 | `H` | help |
 
-In menus the arrow keys or `W` `A` `S` `D` move and adjust, and `Enter` or
-`Space` selects.
+In [menus](Menus) the arrow keys or `W` `A` `S` `D` move and adjust, `Enter` or
+`Space` selects and `Esc` goes back.
 
 A few of these are refused in some games. `Tab` does nothing in a
 [shared car](Co-op), `J` is ignored in any co-op game, and the player who
@@ -49,7 +49,7 @@ host's.
 | `-chase` | drive a police car and chase the autopilot |
 | `-host`, `-join` | host or join a network game; `-play chase`, `coop` or `coop-car` says what a hosted game is |
 | `-panel` | show the AI camera panel while the autopilot drives (default on) |
-| `-width`, `-height` | window size |
+| `-width`, `-height` | window size; a run through the [menus](Menus) is never opened smaller than 1280 by 720 |
 | `-camwidth`, `-camheight`, `-perception` | the AI camera's size and how often it is read |
 | `-frames`, `-screenshot`, `-stats`, `-debugvision` | headless runs and diagnostics |
 | `-record` | capture the drive to a GIF |
