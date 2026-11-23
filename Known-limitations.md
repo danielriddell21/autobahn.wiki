@@ -52,4 +52,4 @@
 
 ## The menus
 
-- The menus are keyboard only, and are laid out for a window of at least 1280 by 720.
+- The menus are laid out for a window of at least 1280 by 720.

@@ -7,8 +7,14 @@ not hold is shown greyed, with how far there is to go, and is never allowed to
 start.
 
 The keys are the same everywhere: the arrow keys (or `W` `A` `S` `D`) move and
-change, `Enter` selects and `Esc` goes back one page. The menus are keyboard only.
-The bar along the bottom says what each key does on the page you are on.
+change, `Enter` selects and `Esc` goes back one page. The bar along the bottom says
+what each key does on the page you are on.
+
+The mouse does the same. Moving over something selects it, a left click is `Enter`
+(on a bar, the half you click moves it left or right, and on a card or a pill it
+picks that one), the wheel is up and down, and a right click goes back. The menus
+also make small sounds: a tick as the selection moves, a chime when something is
+chosen, a falling note going back and a dull one when a locked row refuses you.
 
 ```
 Title ─┬─ Play ─┬─ Free drive ── Custom map
@@ -96,8 +102,9 @@ tile says how it is earned, earned ones carry a green tick, and a hidden one sho
 
 ## Settings
 
-In sections: Menus (the menu drive), Sound, View, World (traffic, police, day
-length) and Autopilot (jobs on auto). Each row says what it does. Weather, start
+In sections: Menus (the menu drive), Sound (volume, sound, menu sounds), Display
+(full screen, window size, VSync), View, World (traffic, police, day length) and
+Autopilot (jobs on auto). The display settings apply as you change them. Each row says what it does. Weather, start
 time and autopilot style are chosen for a drive on Play. Settings are saved when
 the page closes.
 
@@ -112,7 +119,7 @@ unsupported. See [Custom maps](Custom-maps).
 
 The pages are laid out for a window of at least 1280 by 720, so a run through the
 menus is never opened smaller than that. `-width` and `-height` can only make it
-larger.
+larger, and they win over the size chosen in Settings, Display.
 
 ## Type
 
